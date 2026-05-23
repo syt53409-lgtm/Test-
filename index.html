@@ -6,160 +6,68 @@
   <title>ZXXCHER - AI Platform</title>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    /* ==========================================================================
-       1. BASE STYLES & BACKGROUND
-       ========================================================================== */
-    * {
-      margin: 0; padding: 0; box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
+    * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body { width: 100%; height: 100%; overflow: hidden; background: #060608; }
-    body {
-      font-family: 'Inter', sans-serif;
-      color: #ffffff; position: fixed; inset: 0;
-    }
+    body { font-family: 'Inter', sans-serif; color: #ffffff; position: fixed; inset: 0; }
     .video-bg { position: fixed; inset: 0; z-index: -5; overflow: hidden; }
     .video-bg video { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.25) contrast(1.1); }
-    .overlay {
-      position: fixed; inset: 0;
-      background: linear-gradient(180deg, rgba(10, 10, 12, 0.1) 0%, rgba(6, 6, 8, 0.8) 100%);
-      z-index: -4;
-    }
+    .overlay { position: fixed; inset: 0; background: linear-gradient(180deg, rgba(10, 10, 12, 0.1) 0%, rgba(6, 6, 8, 0.8) 100%); z-index: -4; }
     .orb { position: absolute; border-radius: 50%; filter: blur(140px); opacity: 0.12; z-index: -3; pointer-events: none; }
     .orb1 { width: 350px; height: 350px; background: #67e8f9; top: -80px; left: -80px; }
     .orb2 { width: 350px; height: 350px; background: #facc15; bottom: -80px; right: -80px; }
-
-    .container {
-      width: 100%; height: 100%;
-      display: flex; justify-content: center; align-items: center; padding: 16px;
-    }
-
-    /* ==========================================================================
-       2. LOGIN & REGISTER SECTION
-       ========================================================================== */
+    .container { width: 100%; height: 100%; display: flex; justify-content: center; align-items: center; padding: 16px; }
     #authScreen { display: flex; }
-
-    .auth-box {
-      width: 100%; max-width: 350px; padding: 32px 24px;
-      background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-      border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 24px;
-      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.5); text-align: center;
-    }
+    .auth-box { width: 100%; max-width: 350px; padding: 32px 24px; background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 24px; box-shadow: 0 24px 50px rgba(0, 0, 0, 0.5); text-align: center; }
     .logo { margin-bottom: 24px; }
-    .logo h1 {
-      font-size: 2.2rem; font-weight: 800; letter-spacing: 6px;
-      background: linear-gradient(135deg, #facc15 0%, #67e8f9 100%);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    }
+    .logo h1 { font-size: 2.2rem; font-weight: 800; letter-spacing: 6px; background: linear-gradient(135deg, #facc15 0%, #67e8f9 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
     .sub-text { margin-top: 8px; font-size: 0.8rem; color: rgba(255, 255, 255, 0.5); }
-    
     .tabs { display: flex; background: rgba(255, 255, 255, 0.05); padding: 4px; border-radius: 12px; margin-bottom: 20px; border: 1px solid rgba(255, 255, 255, 0.03); }
     .tab-btn { flex: 1; border: none; background: transparent; color: rgba(255, 255, 255, 0.5); padding: 10px; border-radius: 8px; font-size: 0.85rem; font-weight: 500; cursor: pointer; transition: all 0.3s; }
     .tab-btn.active { background: rgba(255, 255, 255, 0.12); color: #fff; font-weight: 600; }
-    
     .form { display: none; }
     .form.active { display: block; }
-    
     .input-group { margin-bottom: 12px; }
-    .input-group input {
-      width: 100%; padding: 14px 16px; border: 1px solid rgba(255, 255, 255, 0.08); outline: none;
-      border-radius: 12px; background: rgba(0, 0, 0, 0.25); color: white; font-size: 0.85rem; transition: all 0.3s;
-    }
+    .input-group input { width: 100%; padding: 14px 16px; border: 1px solid rgba(255, 255, 255, 0.08); outline: none; border-radius: 12px; background: rgba(0, 0, 0, 0.25); color: white; font-size: 0.85rem; transition: all 0.3s; }
     .input-group input:focus { border-color: rgba(103, 232, 249, 0.4); background: rgba(0, 0, 0, 0.4); }
-    
     .options { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; font-size: 0.78rem; }
     .remember-me { display: flex; align-items: center; gap: 6px; color: rgba(255, 255, 255, 0.6); cursor: pointer; }
     .forgot-link { color: #67e8f9; text-decoration: none; }
-    
-    .main-btn {
-      width: 100%; border: none; padding: 14px; border-radius: 12px; font-weight: 600; font-size: 0.9rem; cursor: pointer;
-      background: linear-gradient(135deg, #facc15 0%, #67e8f9 100%); color: #0a0a0c; transition: all 0.3s;
-    }
+    .main-btn { width: 100%; border: none; padding: 14px; border-radius: 12px; font-weight: 600; font-size: 0.9rem; cursor: pointer; background: linear-gradient(135deg, #facc15 0%, #67e8f9 100%); color: #0a0a0c; transition: all 0.3s; }
     .main-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(103, 232, 249, 0.25); }
-    
     .divider { display: flex; align-items: center; text-align: center; margin: 16px 0; color: rgba(255, 255, 255, 0.25); font-size: 0.75rem; }
     .divider::before, .divider::after { content: ''; flex: 1; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
     .divider:not(:empty)::before { margin-right: .5em; } .divider:not(:empty)::after { margin-left: .5em; }
-    
     .socials { display: flex; gap: 10px; margin-bottom: 16px; }
     .social-btn { flex: 1; border: 1px solid rgba(255, 255, 255, 0.08); background: rgba(255, 255, 255, 0.03); color: white; padding: 11px; border-radius: 12px; font-size: 0.8rem; cursor: pointer; }
     .bottom-text { font-size: 0.8rem; color: rgba(255, 255, 255, 0.4); }
     .bottom-text span { color: #facc15; font-weight: 600; cursor: pointer; margin-left: 4px; }
 
-    /* ==========================================================================
-       3. PREMIUM CHATBOT AI SECTION (WITH API KEY INPUT)
-       ========================================================================== */
     #aiScreen { display: none; width: 100%; height: 100%; padding: 0; }
-
-    .ai-wrapper {
-      width: 100%; height: 100dvh; display: flex; flex-direction: column;
-      background: rgba(10, 10, 14, 0.4); backdrop-filter: blur(30px); -webkit-backdrop-filter: blur(30px);
-    }
-    
-    .ai-header {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 16px 20px; border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-      background: rgba(0, 0, 0, 0.2); gap: 10px;
-    }
+    .ai-wrapper { width: 100%; height: 100dvh; display: flex; flex-direction: column; background: rgba(10, 10, 14, 0.4); backdrop-filter: blur(30px); -webkit-backdrop-filter: blur(30px); }
+    .ai-header { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; border-bottom: 1px solid rgba(255, 255, 255, 0.06); background: rgba(0, 0, 0, 0.2); gap: 10px; }
     .ai-info { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
     .ai-status-dot { width: 8px; height: 8px; background: #10b981; border-radius: 50%; box-shadow: 0 0 8px #10b981; }
     .ai-header h2 { font-size: 1.15rem; font-weight: 700; letter-spacing: 1px; background: linear-gradient(135deg, #facc15, #67e8f9); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-    
-    /* Input API Key dinamis di header agar aman dari banned GitHub */
     .api-key-box { flex: 1; max-width: 200px; margin: 0 10px; }
     .api-key-box input { width: 100%; padding: 8px 12px; background: rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.15); border-radius: 10px; color: #fff; font-size: 0.75rem; outline: none; }
     .api-key-box input:focus { border-color: #67e8f9; }
-
     .logout-btn { background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.2); color: #ef4444; padding: 6px 14px; border-radius: 10px; cursor: pointer; font-size: 0.75rem; font-weight: 500; transition: 0.2s; flex-shrink: 0; }
-    .logout-btn:hover { background: rgba(239, 68, 68, 0.2); }
-    
-    .chat-messages {
-      flex: 1; overflow-y: auto; padding: 20px;
-      display: flex; flex-direction: column; gap: 16px;
-      scroll-behavior: smooth;
-    }
-    
+    .chat-messages { flex: 1; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 16px; scroll-behavior: smooth; }
     .bubble { max-width: 80%; padding: 12px 16px; border-radius: 18px; font-size: 0.92rem; line-height: 1.5; word-break: break-word; animation: fadeInMsg 0.3s ease-out; }
-    .bubble.user {
-      background: linear-gradient(135deg, rgba(250, 204, 21, 0.2) 0%, rgba(103, 232, 249, 0.15) 100%);
-      color: #ffffff; align-self: flex-end;
-      border-bottom-right-radius: 4px; border: 1px solid rgba(255, 255, 255, 0.1);
-      box-shadow: 0 4px 15px rgba(0,0,0,0.15);
-    }
-    .bubble.ai {
-      background: rgba(255, 255, 255, 0.06); color: #f4f4f5; align-self: flex-start;
-      border-bottom-left-radius: 4px; border: 1px solid rgba(255, 255, 255, 0.05);
-      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-    }
+    .bubble.user { background: linear-gradient(135deg, rgba(250, 204, 21, 0.2) 0%, rgba(103, 232, 249, 0.15) 100%); color: #ffffff; align-self: flex-end; border-bottom-right-radius: 4px; border: 1px solid rgba(255, 255, 255, 0.1); box-shadow: 0 4px 15px rgba(0,0,0,0.15); }
+    .bubble.ai { background: rgba(255, 255, 255, 0.06); color: #f4f4f5; align-self: flex-start; border-bottom-left-radius: 4px; border: 1px solid rgba(255, 255, 255, 0.05); box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
     .bubble.system { font-style: italic; color: rgba(255,255,255,0.35); align-self: center; background: rgba(255,255,255,0.03); font-size: 0.75rem; padding: 6px 12px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.02); }
-    
-    .chat-input-container {
-      padding: 16px 20px; background: rgba(0, 0, 0, 0.3);
-      border-top: 1px solid rgba(255, 255, 255, 0.05);
-    }
+    .chat-input-container { padding: 16px 20px; background: rgba(0, 0, 0, 0.3); border-top: 1px solid rgba(255, 255, 255, 0.05); }
     .chat-input-area { display: flex; gap: 10px; max-width: 800px; margin: 0 auto; width: 100%; }
-    .chat-input-area input {
-      flex: 1; padding: 14px 18px; border: 1px solid rgba(255, 255, 255, 0.08); outline: none;
-      border-radius: 16px; background: rgba(20, 20, 25, 0.6); color: white; font-size: 0.92rem; transition: 0.3s;
-    }
+    .chat-input-area input { flex: 1; padding: 14px 18px; border: 1px solid rgba(255, 255, 255, 0.08); outline: none; border-radius: 16px; background: rgba(20, 20, 25, 0.6); color: white; font-size: 0.92rem; transition: 0.3s; }
     .chat-input-area input:focus { border-color: rgba(103, 232, 249, 0.5); background: rgba(20, 20, 25, 0.8); }
-    .send-btn {
-      padding: 0 22px; border: none; border-radius: 16px; font-weight: 600; font-size: 0.9rem; cursor: pointer;
-      background: linear-gradient(135deg, #facc15 0%, #67e8f9 100%); color: #0a0a0c; transition: 0.2s;
-    }
-    .send-btn:active { transform: scale(0.96); }
-
+    .send-btn { padding: 0 22px; border: none; border-radius: 16px; font-weight: 600; font-size: 0.9rem; cursor: pointer; background: linear-gradient(135deg, #facc15 0%, #67e8f9 100%); color: #0a0a0c; transition: 0.2s; }
     .typing-dots { display: flex; gap: 4px; align-items: center; height: 20px; }
     .typing-dots span { width: 6px; height: 6px; background: rgba(255,255,255,0.5); border-radius: 50%; animation: blinkDots 1.4s infinite both; }
     .typing-dots span:nth-child(2) { animation-delay: 0.2s; }
     .typing-dots span:nth-child(3) { animation-delay: 0.4s; }
-
     @keyframes blinkDots { 0%, 80%, 100% { opacity: 0.2; } 40% { opacity: 1; } }
     @keyframes fadeInMsg { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-
-    /* ==========================================================================
-       4. POPUP NOTIFICATION
-       ========================================================================== */
     .popup { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.6); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); display: flex; justify-content: center; align-items: center; opacity: 0; visibility: hidden; transition: all 0.3s ease; z-index: 999; }
     .popup.show { opacity: 1; visibility: visible; }
     .popup-box { width: 290px; background: #111115; border-radius: 20px; padding: 24px; text-align: center; border: 1px solid rgba(255, 255, 255, 0.08); transform: scale(0.9); transition: transform 0.3s ease; }
@@ -179,9 +87,7 @@
 <body>
 
 <div class="video-bg">
-  <video autoplay muted loop playsinline>
-    <source src="name.mp4" type="video/mp4">
-  </video>
+  <video autoplay muted loop playsinline><source src="name.mp4" type="video/mp4"></video>
 </div>
 <div class="overlay"></div>
 <div class="orb orb1"></div>
@@ -193,50 +99,25 @@
       <h1>ZXXCHER</h1>
       <p class="sub-text">LU login/register pasti akan menikmati isinya</p>
     </div>
-
     <div class="tabs">
       <button class="tab-btn active" id="loginTab">Login</button>
       <button class="tab-btn" id="registerTab">Register</button>
     </div>
-
     <form class="form active" id="loginForm">
-      <div class="input-group">
-        <input type="email" placeholder="Email" id="loginEmail" required>
-      </div>
-      <div class="input-group">
-        <input type="password" placeholder="Password" id="loginPassword" required>
-      </div>
-      <div class="options">
-        <label class="remember-me">
-          <input type="checkbox"> <span>Ingat</span>
-        </label>
-        <a href="#" class="forgot-link">Lupa?</a>
-      </div>
+      <div class="input-group"><input type="email" placeholder="Email" id="loginEmail" required></div>
+      <div class="input-group"><input type="password" placeholder="Password" id="loginPassword" required></div>
+      <div class="options"><label class="remember-me"><input type="checkbox"> <span>Ingat</span></label><a href="#" class="forgot-link">Lupa?</a></div>
       <button type="submit" class="main-btn">Masuk</button>
       <div class="divider"></div>
-      <div class="socials">
-        <button type="button" class="social-btn">Google</button>
-        <button type="button" class="social-btn">Apple</button>
-      </div>
-      <div class="bottom-text">
-        Belum punya akun? <span id="switchRegister">Daftar</span>
-      </div>
+      <div class="socials"><button type="button" class="social-btn">Google</button><button type="button" class="social-btn">Apple</button></div>
+      <div class="bottom-text">Belum punya akun? <span id="switchRegister">Daftar</span></div>
     </form>
-
     <form class="form" id="registerForm">
-      <div class="input-group">
-        <input type="text" placeholder="Nama" required>
-      </div>
-      <div class="input-group">
-        <input type="email" placeholder="Email" id="regEmail" required>
-      </div>
-      <div class="input-group">
-        <input type="password" placeholder="Password" id="regPassword" required>
-      </div>
+      <div class="input-group"><input type="text" placeholder="Nama" required></div>
+      <div class="input-group"><input type="email" placeholder="Email" id="regEmail" required></div>
+      <div class="input-group"><input type="password" placeholder="Password" id="regPassword" required></div>
       <button type="submit" class="main-btn">Buat Akun</button>
-      <div class="bottom-text">
-        Sudah punya akun? <span id="switchLogin">Login</span>
-      </div>
+      <div class="bottom-text">Sudah punya akun? <span id="switchLogin">Login</span></div>
     </form>
   </div>
 </div>
@@ -244,39 +125,21 @@
 <div id="aiScreen">
   <div class="ai-wrapper">
     <div class="ai-header">
-      <div class="ai-info">
-        <div class="ai-status-dot"></div>
-        <h2>ZXXCHER AI</h2>
-      </div>
-      
-      <div class="api-key-box">
-        <input type="password" id="userApiKey" placeholder="Tempel API Key baru disini...">
-      </div>
-
+      <div class="ai-info"><div class="ai-status-dot"></div><h2>ZXXCHER AI</h2></div>
+      <div class="api-key-box"><input type="password" id="userApiKey" placeholder="Tempel API Key baru disini..."></div>
       <button class="logout-btn" onclick="logout()">Keluar</button>
     </div>
-    
     <div class="chat-messages" id="chatMessages">
-      <div class="bubble system">Sistem: Enkripsi aman aktif. Silakan masukkan API Key di kolom atas untuk mulai chat!</div>
+      <div class="bubble system">Sistem: Model resmi Gemini 1.5 Flash telah dipasang. Tempel API Key baru di atas untuk memulai chat!</div>
       <div class="bubble ai">Halo! Saya ZXXCHER AI. Ada yang bisa saya bantu hari ini?</div>
     </div>
-
     <div class="chat-input-container">
-      <div class="chat-input-area">
-        <input type="text" id="chatInput" placeholder="Tanya sesuatu ke AI...">
-        <button class="send-btn" onclick="kirimKeAI()">Kirim</button>
-      </div>
+      <div class="chat-input-area"><input type="text" id="chatInput" placeholder="Tanya sesuatu ke AI..."><button class="send-btn" onclick="kirimKeAI()">Kirim</button></div>
     </div>
   </div>
 </div>
 
-<div class="popup" id="popup">
-  <div class="popup-box">
-    <div class="popup-icon"></div>
-    <h2 id="popupTitle">Status</h2>
-    <p id="popupText">Pesan disini...</p>
-  </div>
-</div>
+<div class="popup" id="popup"><div class="popup-box"><div class="popup-icon"></div><h2 id="popupTitle">Status</h2><p id="popupText">Pesan disini...</p></div></div>
 
 <script>
   const authScreen = document.getElementById("authScreen");
@@ -285,148 +148,59 @@
   const registerTab = document.getElementById("registerTab");
   const loginForm = document.getElementById("loginForm");
   const registerForm = document.getElementById("registerForm");
-  
-  let savedEmail = "";
-  let savedPassword = "";
+  let savedEmail = ""; let savedPassword = "";
 
-  // --- TAB NAVIGATION ---
-  function showRegister() {
-    loginForm.classList.remove("active"); registerForm.classList.add("active");
-    loginTab.classList.remove("active"); registerTab.classList.add("active");
-  }
-  function showLogin() {
-    registerForm.classList.remove("active"); loginForm.classList.add("active");
-    registerTab.classList.remove("active"); loginTab.classList.add("active");
-  }
-  loginTab.addEventListener("click", showLogin);
-  registerTab.addEventListener("click", showRegister);
-  document.getElementById("switchRegister").addEventListener("click", showRegister);
-  document.getElementById("switchLogin").addEventListener("click", showLogin);
+  function showRegister() { loginForm.classList.remove("active"); registerForm.classList.add("active"); loginTab.classList.remove("active"); registerTab.classList.add("active"); }
+  function showLogin() { registerForm.classList.remove("active"); loginForm.classList.add("active"); registerTab.classList.remove("active"); loginTab.classList.add("active"); }
+  loginTab.addEventListener("click", showLogin); registerTab.addEventListener("click", showRegister);
+  document.getElementById("switchRegister").addEventListener("click", showRegister); document.getElementById("switchLogin").addEventListener("click", showLogin);
 
-  // --- POPUP HANDLER ---
-  const popup = document.getElementById("popup");
-  const popupTitle = document.getElementById("popupTitle");
-  const popupText = document.getElementById("popupText");
-  const popupBox = document.querySelector(".popup-box");
+  const popup = document.getElementById("popup"); const popupTitle = document.getElementById("popupTitle"); const popupText = document.getElementById("popupText"); const popupBox = document.querySelector(".popup-box");
+  function showPopup(type, title, message) { popupBox.classList.remove("success", "error"); popupBox.classList.add(type); popupTitle.innerText = title; popupText.innerText = message; popup.classList.add("show"); setTimeout(() => { popup.classList.remove("show"); }, 2000); }
 
-  function showPopup(type, title, message) {
-    popupBox.classList.remove("success", "error");
-    popupBox.classList.add(type);
-    popupTitle.innerText = title;
-    popupText.innerText = message;
-    popup.classList.add("show");
-    setTimeout(() => { popup.classList.remove("show"); }, 2000);
-  }
+  registerForm.addEventListener("submit", (e) => { e.preventDefault(); const email = document.getElementById("regEmail").value; const password = document.getElementById("regPassword").value; if (password.length < 8) { showPopup("error", "Gagal", "Password minimal 8 karakter!"); return; } savedEmail = email; savedPassword = password; showPopup("success", "Berhasil", "Akun didaftarkan."); setTimeout(() => { showLogin(); }, 1500); });
+  loginForm.addEventListener("submit", (e) => { e.preventDefault(); const email = document.getElementById("loginEmail").value; const password = document.getElementById("loginPassword").value; if (savedEmail === "" || email !== savedEmail || password !== savedPassword) { showPopup("error", "Ditolak", "Email/password salah."); return; } showPopup("success", "Berhasil", "Membuka panel AI..."); setTimeout(() => { authScreen.style.display = "none"; aiScreen.style.display = "block"; }, 1500); });
+  function logout() { aiScreen.style.display = "none"; authScreen.style.display = "flex"; document.getElementById("loginPassword").value = ""; }
 
-  // --- REGISTER SUBMIT ---
-  registerForm.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const email = document.getElementById("regEmail").value;
-    const password = document.getElementById("regPassword").value;
-
-    if (password.length < 8) {
-      showPopup("error", "Gagal", "Password minimal harus 8 karakter!");
-      return;
-    }
-
-    savedEmail = email;
-    savedPassword = password;
-    showPopup("success", "Berhasil", "Akun berhasil didaftarkan.");
-    setTimeout(() => { showLogin(); }, 1500);
-  });
-
-  // --- LOGIN SUBMIT ---
-  loginForm.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const email = document.getElementById("loginEmail").value;
-    const password = document.getElementById("loginPassword").value;
-
-    if (savedEmail === "" || email !== savedEmail || password !== savedPassword) {
-      showPopup("error", "Ditolak", "Email atau password salah / belum ada.");
-      return;
-    }
-
-    showPopup("success", "Berhasil", "Membuka panel AI...");
-    
-    setTimeout(() => {
-      authScreen.style.display = "none";
-      aiScreen.style.display = "block";
-    }, 1500);
-  });
-
-  // --- LOGOUT ACTION ---
-  function logout() {
-    aiScreen.style.display = "none";
-    authScreen.style.display = "flex";
-    document.getElementById("loginPassword").value = "";
-  }
-
-  // --- TRANSFER DATA KE GEMINI ---
   async function kirimKeAI() {
-    const chatInput = document.getElementById("chatInput");
-    const chatMessages = document.getElementById("chatMessages");
-    const userApiKeyInput = document.getElementById("userApiKey");
-    
-    const userText = chatInput.value.trim();
-    const currentApiKey = userApiKeyInput.value.trim();
+    const chatInput = document.getElementById("chatInput"); const chatMessages = document.getElementById("chatMessages"); const userApiKeyInput = document.getElementById("userApiKey");
+    const userText = chatInput.value.trim(); const currentApiKey = userApiKeyInput.value.trim();
 
     if (!userText) return;
-
-    // Cek apakah user sudah mengisi API key di atas
-    if (!currentApiKey) {
-      alert("Masukkan API Key Google AI Studio kamu di kolom atas terlebih dahulu!");
-      return;
-    }
+    if (!currentApiKey) { alert("Masukkan API Key baru di kolom atas terlebih dahulu!"); return; }
 
     chatMessages.innerHTML += `<div class="bubble user">${userText}</div>`;
-    chatInput.value = "";
-    chatMessages.scrollTop = chatMessages.scrollHeight;
+    chatInput.value = ""; chatMessages.scrollTop = chatMessages.scrollHeight;
 
     const loadingId = "loading-" + Date.now();
-    chatMessages.innerHTML += `
-      <div class="bubble ai" id="${loadingId}">
-        <div class="typing-dots"><span></span><span></span><span></span></div>
-      </div>`;
+    chatMessages.innerHTML += `<div class="bubble ai" id="${loadingId}"><div class="typing-dots"><span></span><span></span><span></span></div></div>`;
     chatMessages.scrollTop = chatMessages.scrollHeight;
 
-    // URL dibentuk secara dinamis dari input teks user agar tidak terbaca sistem GitHub
+    // FIX TERBARU: Menggunakan endpoint model resmi "gemini-1.5-flash"
     const targetUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${currentApiKey}`;
 
     try {
       const response = await fetch(targetUrl, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          contents: [{ role: "user", parts: [{ text: userText }] }]
-        })
+        body: JSON.stringify({ contents: [{ role: "user", parts: [{ text: userText }] }] })
       });
-
       const data = await response.json();
-      
       if (data.error) {
-        document.getElementById(loadingId).innerText = `Error Google (${data.error.code}): ${data.error.message}\n\nTips: Kunci lama kamu mungkin sudah diblokir Google karena sempat ter-upload di GitHub. Coba buat kunci baru lagi di AI Studio.`;
+        document.getElementById(loadingId).innerText = `Error Google (${data.error.code}): ${data.error.message}`;
         return;
       }
-      
       if(data.candidates && data.candidates[0].content.parts[0].text) {
-        const aiResponse = data.candidates[0].content.parts[0].text;
-        document.getElementById(loadingId).innerText = aiResponse;
+        document.getElementById(loadingId).innerText = data.candidates[0].content.parts[0].text;
       } else {
         document.getElementById(loadingId).innerText = "Respon kosong dari server AI.";
       }
-
     } catch (error) {
-      document.getElementById(loadingId).innerText = "Koneksi terputus atau respon API gagal dimuat.";
-      console.error(error);
+      document.getElementById(loadingId).innerText = "Koneksi gagal dimuat.";
     }
-
     chatMessages.scrollTop = chatMessages.scrollHeight;
   }
-
-  document.getElementById("chatInput").addEventListener("keypress", (e) => {
-    if (e.key === "Enter") kirimKeAI();
-  });
+  document.getElementById("chatInput").addEventListener("keypress", (e) => { if (e.key === "Enter") kirimKeAI(); });
 </script>
 </body>
-  </html>
-  
+</html>
