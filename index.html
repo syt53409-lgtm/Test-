@@ -87,7 +87,7 @@
     .bottom-text span { color: #facc15; font-weight: 600; cursor: pointer; margin-left: 4px; }
 
     /* ==========================================================================
-       3. PREMIUM CHATBOT AI SECTION (FULL DISPLAY)
+       3. PREMIUM CHATBOT AI SECTION (WITH API KEY INPUT)
        ========================================================================== */
     #aiScreen { display: none; width: 100%; height: 100%; padding: 0; }
 
@@ -99,12 +99,18 @@
     .ai-header {
       display: flex; justify-content: space-between; align-items: center;
       padding: 16px 20px; border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-      background: rgba(0, 0, 0, 0.2);
+      background: rgba(0, 0, 0, 0.2); gap: 10px;
     }
-    .ai-info { display: flex; align-items: center; gap: 10px; }
+    .ai-info { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
     .ai-status-dot { width: 8px; height: 8px; background: #10b981; border-radius: 50%; box-shadow: 0 0 8px #10b981; }
     .ai-header h2 { font-size: 1.15rem; font-weight: 700; letter-spacing: 1px; background: linear-gradient(135deg, #facc15, #67e8f9); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-    .logout-btn { background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.2); color: #ef4444; padding: 6px 14px; border-radius: 10px; cursor: pointer; font-size: 0.75rem; font-weight: 500; transition: 0.2s; }
+    
+    /* Input API Key dinamis di header agar aman dari banned GitHub */
+    .api-key-box { flex: 1; max-width: 200px; margin: 0 10px; }
+    .api-key-box input { width: 100%; padding: 8px 12px; background: rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.15); border-radius: 10px; color: #fff; font-size: 0.75rem; outline: none; }
+    .api-key-box input:focus { border-color: #67e8f9; }
+
+    .logout-btn { background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.2); color: #ef4444; padding: 6px 14px; border-radius: 10px; cursor: pointer; font-size: 0.75rem; font-weight: 500; transition: 0.2s; flex-shrink: 0; }
     .logout-btn:hover { background: rgba(239, 68, 68, 0.2); }
     
     .chat-messages {
@@ -185,7 +191,7 @@
   <div class="auth-box">
     <div class="logo">
       <h1>ZXXCHER</h1>
-      <p class="sub-text">Login atau register untuk mengakses fitur AI</p>
+      <p class="sub-text">LU login/register pasti akan menikmati isinya</p>
     </div>
 
     <div class="tabs">
@@ -202,12 +208,12 @@
       </div>
       <div class="options">
         <label class="remember-me">
-          <input type="checkbox"> <span>Ingat saya</span>
+          <input type="checkbox"> <span>Ingat</span>
         </label>
-        <a href="#" class="forgot-link">Lupa Password?</a>
+        <a href="#" class="forgot-link">Lupa?</a>
       </div>
       <button type="submit" class="main-btn">Masuk</button>
-      <div class="divider"><span>atau</span></div>
+      <div class="divider"></div>
       <div class="socials">
         <button type="button" class="social-btn">Google</button>
         <button type="button" class="social-btn">Apple</button>
@@ -219,7 +225,7 @@
 
     <form class="form" id="registerForm">
       <div class="input-group">
-        <input type="text" placeholder="Nama Lengkap" required>
+        <input type="text" placeholder="Nama" required>
       </div>
       <div class="input-group">
         <input type="email" placeholder="Email" id="regEmail" required>
@@ -242,11 +248,16 @@
         <div class="ai-status-dot"></div>
         <h2>ZXXCHER AI</h2>
       </div>
+      
+      <div class="api-key-box">
+        <input type="password" id="userApiKey" placeholder="Tempel API Key baru disini...">
+      </div>
+
       <button class="logout-btn" onclick="logout()">Keluar</button>
     </div>
     
     <div class="chat-messages" id="chatMessages">
-      <div class="bubble system">Sistem: Enkripsi aman diaktifkan.</div>
+      <div class="bubble system">Sistem: Enkripsi aman aktif. Silakan masukkan API Key di kolom atas untuk mulai chat!</div>
       <div class="bubble ai">Halo! Saya ZXXCHER AI. Ada yang bisa saya bantu hari ini?</div>
     </div>
 
@@ -268,10 +279,6 @@
 </div>
 
 <script>
-  // --- KUNCI REQ_ DENGAN UNDERSCORE AKTIF ---
-  const API_KEY = "AIzaSyBBK4-WQklZyG-Wa5WDS4KqeerJqa0cREQ_"; 
-  const GEMINI_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${API_KEY}`;
-
   const authScreen = document.getElementById("authScreen");
   const aiScreen = document.getElementById("aiScreen");
   const loginTab = document.getElementById("loginTab");
@@ -282,7 +289,7 @@
   let savedEmail = "";
   let savedPassword = "";
 
-  // --- NAVIGATION DIAPLAY ---
+  // --- TAB NAVIGATION ---
   function showRegister() {
     loginForm.classList.remove("active"); registerForm.classList.add("active");
     loginTab.classList.remove("active"); registerTab.classList.add("active");
@@ -339,7 +346,7 @@
       return;
     }
 
-    showPopup("success", "Akses Diberikan", "Membuka panel AI...");
+    showPopup("success", "Berhasil", "Membuka panel AI...");
     
     setTimeout(() => {
       authScreen.style.display = "none";
@@ -358,9 +365,18 @@
   async function kirimKeAI() {
     const chatInput = document.getElementById("chatInput");
     const chatMessages = document.getElementById("chatMessages");
+    const userApiKeyInput = document.getElementById("userApiKey");
+    
     const userText = chatInput.value.trim();
+    const currentApiKey = userApiKeyInput.value.trim();
 
     if (!userText) return;
+
+    // Cek apakah user sudah mengisi API key di atas
+    if (!currentApiKey) {
+      alert("Masukkan API Key Google AI Studio kamu di kolom atas terlebih dahulu!");
+      return;
+    }
 
     chatMessages.innerHTML += `<div class="bubble user">${userText}</div>`;
     chatInput.value = "";
@@ -373,8 +389,11 @@
       </div>`;
     chatMessages.scrollTop = chatMessages.scrollHeight;
 
+    // URL dibentuk secara dinamis dari input teks user agar tidak terbaca sistem GitHub
+    const targetUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${currentApiKey}`;
+
     try {
-      const response = await fetch(GEMINI_URL, {
+      const response = await fetch(targetUrl, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -385,7 +404,7 @@
       const data = await response.json();
       
       if (data.error) {
-        document.getElementById(loadingId).innerText = `Error Google (${data.error.code}): ${data.error.message}`;
+        document.getElementById(loadingId).innerText = `Error Google (${data.error.code}): ${data.error.message}\n\nTips: Kunci lama kamu mungkin sudah diblokir Google karena sempat ter-upload di GitHub. Coba buat kunci baru lagi di AI Studio.`;
         return;
       }
       
@@ -409,4 +428,5 @@
   });
 </script>
 </body>
-</html>
+  </html>
+  
